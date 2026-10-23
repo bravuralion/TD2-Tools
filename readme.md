@@ -1,6 +1,6 @@
 # 🚆 TD2-Tools
 
-A collection of community tools for **[Train Driver 2](https://td2.info.pl)**: stream overlays, gameplay mods and a Discord bot.
+A collection of community tools for **[Train Driver 2](https://td2.info.pl)**: stream overlays, gameplay mods, hardware support and a Discord bot.
 
 Each tool lives in its own folder with its own README containing setup details.
 
@@ -13,6 +13,7 @@ Each tool lives in its own folder with its own README containing setup details.
 | [Timetable Overlay](OBS/timetable%20overlay/) | OBS | Shows your current timetable progress as an animated train on a progress bar in your stream | HTML / JS |
 | [TD2 Poland Clock](Mods/TD2PolandClock/) | Mod | Forces the in-cab HUD clock to Polish time (Europe/Warsaw), regardless of your PC's time zone | C# / MelonLoader |
 | [TD2 Poland Weather Time](Mods/TD2PolandWeatherTime/) | Mod | Bases the day/night and weather cycle on Polish time instead of your local system time | C# / MelonLoader |
+| [TD2 Wheelsupport](Hardware/TD2-Wheelsupport/) | Hardware | Turns a Logitech G29 wheel into a notched master controller for electric locos, with force-feedback detents and LED field-weakening display | Python / SDL2 |
 | [TD2 Watchdog](Discord/TD2-Watchdog/) | Discord | Bot that DMs you as soon as an occupied dispatcher station becomes free | Python / discord.py |
 
 ---
@@ -47,6 +48,19 @@ Makes the Enviro day/night and weather system use Polish time as its base. The "
 
 ---
 
+## 🎮 Hardware – TD2 Wheelsupport (Logitech G29)
+
+Uses a Logitech G29 (G923 should work too) as a master controller for electric locomotives. The wheel physically snaps from notch to notch via force feedback, important transitions feel heavier, and each notch is sent to the game as a key press.
+
+- Loco profiles: EP09, ET22, EP08/EP07, ST44 (extendable)
+- Wheel buttons mapped to game functions, LED bar shows field weakening
+- Resync button aligns wheel and in-game controller
+- Requires Windows, Python, Logitech G HUB and [HidHide](https://github.com/nefarius/HidHide)
+
+➡️ [Step-by-step guide (German)](Hardware/TD2-Wheelsupport/README.md)
+
+---
+
 ## 🤖 Discord – TD2 Watchdog
 
 Pick a currently occupied dispatcher station via `/watch` and the bot sends you a direct message as soon as it becomes free. Polls the official TD2 API every 30 seconds.
@@ -67,6 +81,8 @@ TD2-Tools/
 ├── Mods/
 │   ├── TD2PolandClock/        # MelonLoader mod: HUD clock in Polish time
 │   └── TD2PolandWeatherTime/  # MelonLoader mod: day/night cycle in Polish time
+├── Hardware/
+│   └── TD2-Wheelsupport/      # Logitech G29 as master controller
 └── Discord/
     └── TD2-Watchdog/          # Discord bot: station-free notifications
 ```
