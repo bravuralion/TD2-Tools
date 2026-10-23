@@ -1,61 +1,83 @@
-# 🚆 TD2 Timetable Overlay for OBS
+# 🚆 TD2-Tools
 
-A simple HTML overlay for **Train Driver 2** that fetches your current timetable from [stacjownik.spythere.eu](https://stacjownik.spythere.eu) and displays it in OBS – including a progress bar, locomotive & carriages, and multilingual display.
+A collection of community tools for **[Train Driver 2](https://td2.info.pl)**: stream overlays, gameplay mods and a Discord bot.
 
-> 🟢 Compatible with OBS (Browser Source)  
-> 🔄 Automatic updates
-> 🌍 Supports German & English
-> 
----
-
-## ✅ Features
-
-- Displays your current timetable progress (in kilometres)
-- Locomotive + carriages animate along a progress bar
-- Colour gradient: red → yellow → green depending on progress
-- Supports German & English (switchable)
+Each tool lives in its own folder with its own README containing setup details.
 
 ---
 
-## ⚙️ Configuration
+## 📦 Overview
 
-Open the HTML file in a text editor and customise the following section at the very top:
+| Tool | Category | Description | Tech |
+|------|----------|-------------|------|
+| [Timetable Overlay](OBS/timetable%20overlay/) | OBS | Shows your current timetable progress as an animated train on a progress bar in your stream | HTML / JS |
+| [TD2 Poland Clock](Mods/TD2PolandClock/) | Mod | Forces the in-cab HUD clock to Polish time (Europe/Warsaw), regardless of your PC's time zone | C# / MelonLoader |
+| [TD2 Poland Weather Time](Mods/TD2PolandWeatherTime/) | Mod | Bases the day/night and weather cycle on Polish time instead of your local system time | C# / MelonLoader |
+| [TD2 Watchdog](Discord/TD2-Watchdog/) | Discord | Bot that DMs you as soon as an occupied dispatcher station becomes free | Python / discord.py |
 
-```js
-const config = {  username: ‘BravuraLion’,        // Enter your TD2 driver name here
-  language: ‘de’,                 // “de” for German, ‘en’ for English
-};
+---
+
+## 🎥 OBS – Timetable Overlay
+
+A browser-source overlay that fetches your active timetable from [Stacjownik](https://stacjownik.spythere.eu) and displays it live.
+
+- Progress in kilometres, locomotive + carriages moving along a bar
+- Colour gradient red → yellow → green
+- German & English
+
+➡️ [Setup & configuration](OBS/timetable%20overlay/readme.md)
+
+---
+
+## 🛠️ Mods (MelonLoader)
+
+Both mods require [MelonLoader](https://melonwiki.xyz/) (Il2CppInterop version) installed for TD2. Drop the DLL into `<TD2 folder>\Mods\` and start the game. They are useful especially if you play from outside Central Europe, since TD2 timetables are in Polish time.
+
+### TD2 Poland Clock
+Overrides the HUD clock (top right in the cab) with the current Polish time, including automatic CET/CEST switching.
+
+➡️ [Installation, build instructions & technical details](Mods/TD2PolandClock/README.md)
+
+### TD2 Poland Weather Time
+Makes the Enviro day/night and weather system use Polish time as its base. The "Daily Cycle Offset" slider in the settings keeps working – it now shifts relative to Polish time.
+
+➡️ Source: [`PolandWeatherTimeMod.cs`](Mods/TD2PolandWeatherTime/PolandWeatherTimeMod.cs) – installation is the same as for the Poland Clock.
+
+> ⚠️ Use at your own risk. The mods are not an official part of Train Driver 2.
+
+---
+
+## 🤖 Discord – TD2 Watchdog
+
+Pick a currently occupied dispatcher station via `/watch` and the bot sends you a direct message as soon as it becomes free. Polls the official TD2 API every 30 seconds.
+
+- Commands: `/watch`, `/watching`, `/unwatch`
+- Run with Python or Docker (`docker compose up -d --build`)
+
+➡️ [Setup, commands & configuration](Discord/TD2-Watchdog/README.md)
+
+---
+
+## 📁 Repository structure
+
+```
+TD2-Tools/
+├── OBS/
+│   └── timetable overlay/     # HTML overlay for OBS
+├── Mods/
+│   ├── TD2PolandClock/        # MelonLoader mod: HUD clock in Polish time
+│   └── TD2PolandWeatherTime/  # MelonLoader mod: day/night cycle in Polish time
+└── Discord/
+    └── TD2-Watchdog/          # Discord bot: station-free notifications
 ```
 
 ---
 
-## 🖥️ Using in OBS
+## 🙏 Credits
 
-1. Open OBS
-2. Add **a new browser source**
-3. Select the HTML file on your hard drive or enter a local URL (`file:///C:/...`)
-4. Set the size to `600x90`
-5. Optional: **Enable Chroma Key** or **Transparency** if you want to integrate it into your scene
+- Author: [Bravura](https://github.com/bravuralion)
+- Data sources: [Stacjownik TD2](https://stacjownik.spythere.eu), [TD2 API](https://api.td2.info.pl)
 
----
+## 📄 License
 
-## 🌐 Preview in the browser
-
-You can also simply test the overlay in your browser:  
-Double-click the HTML file or right-click → Open with → your browser of choice.
-
----
-
-## 💡 Tips
-
-- The overlay always displays the **most recently started timetable** (even if it has already finished)
-- The API provides new data every 5 seconds
-
----
-
-## 🛠 Credits
-
-- Overlay script: [Bravura](https://github.com/deinProfil)
-- Data source: [Stacjownik TD2](https://stacjownik.spythere.eu)
-- Icons: Font Awesome / Wikipedia Commons
-
+[GNU GPL v3](LICENSE)
